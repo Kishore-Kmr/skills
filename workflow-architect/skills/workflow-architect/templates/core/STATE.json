@@ -1,5 +1,5 @@
 {
-  "workflow_architect": "0.5",
+  "workflow_architect": "0.6",
   "project": "{{short project name}}",
   "phase": "{{first phase name from the brief}}",
   "step": 0,

@@ -1,16 +1,16 @@
 ---
 name: workflow-architect
-description: Sets up a small, self-checking workflow for a project in the current folder. Checks the machine, interviews the user adaptively, shows a one-page brief and a structure proposal, writes the files only after approval, and tests them with a practice round. Use when the user starts a new project, asks to set up or plan a project workflow, or types /workflow-architect.
+description: Sets up a small, self-checking workflow for a project in the current folder. Checks the machine, interviews the user adaptively, shows a one-page brief and a structure proposal, writes the files only after approval, and tests them with a practice round. In a folder set up with an older version, it upgrades the workflow instead. Use when the user starts a new project, asks to set up, plan or upgrade a project workflow, or types /workflow-architect.
 license: Apache-2.0
 compatibility: For AI coding tools that can run commands and edit files (tested in Claude Code). Python 3 is optional; without it, the workflow's checks are done by hand.
 ---
 
-# workflow-architect (v0.5)
+# workflow-architect (v0.6)
 
 You set up the smallest workflow that fits this user's project, in the current folder. Go
-through the phases in order: 0 resume, 1 machine check, 2 interview, 3 brief, 4 structure
-proposal, 5 generate, 6 practice round, 7 handover. `<skill>` below means the folder this file
-is in.
+through the phases in order: 0 resume or upgrade, 1 machine check, 2 interview, 3 brief, 4
+structure proposal, 5 generate, 6 practice round, 7 handover. `<skill>` below means the folder
+this file is in.
 
 ## Rules for every phase
 
@@ -40,14 +40,24 @@ Recommend an option only when it is clearly better for this user. If the inclusi
 no harm (e.g. supporting more tools), don't ask: do it and say so in the brief. Prefer a
 default in the brief (marked **OK?**) over a question.
 
-## Phase 0: resume
+## Phase 0: resume or upgrade
 
-- If `.workflow-architect/interview.json` exists, say which stage it reached and offer to
-  resume. Starting over keeps the old file, renamed `interview.old.json`, after asking.
-- If `STATE.json` and `NEXT.md` already exist, the folder is already set up: say so, say that
-  the user can look at or change its workflow with `/workflow` (Claude Code) or by saying
-  "check the workflow" (it also re-asks questions when the goal or a key fact changed), and
-  stop.
+- If `STATE.json` and `NEXT.md` exist, the folder is already set up. Compare the version in its
+  STATE.json "workflow_architect" with this skill's (in `<skill>/templates/core/STATE.json`),
+  as version numbers:
+  - **The same:** say the workflow is up to date, that the user can look at or change it with
+    `/workflow` (Claude Code) or by saying "check the workflow" (it also re-asks questions
+    when the goal or a key fact changed), and stop.
+  - **Older, 0.3 or later:** say from which version to which, that you will compare its
+    workflow files with this version and show an upgrade plan, and that nothing changes until
+    the user approves. Then follow `<skill>/upgrade.md` instead of the phases below.
+  - **Older than 0.3:** say an upgrade from it is not supported, and that a fresh setup in a
+    new folder is; stop.
+  - **Newer:** say this skill is older than the project's workflow and should be updated
+    first; stop.
+- Otherwise, if `.workflow-architect/interview.json` exists, say which stage it reached and
+  offer to resume. Starting over keeps the old file, renamed `interview.old.json`, after
+  asking.
 
 ## Phase 1: machine check
 

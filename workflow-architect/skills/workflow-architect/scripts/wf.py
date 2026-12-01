@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Workflow tool for a project set up by workflow-architect (v0.5).
+"""Workflow tool for a project set up by workflow-architect (v0.6).
 
 Commands (run from anywhere; the project is the folder above tools/, or pass --root DIR):
   status               three-line status, plus a "Due:" line when something is due (read-only)
@@ -35,6 +35,7 @@ second-opinion-quiet, correction:<key>, repeat:<key>, silent:R-<n>, unused:<add-
 tier:light, tier:standard. A fix's measure (M) is one of them.
 Tiers: each AI action in NEXT.md has a "Tier:" (light, standard or heavy); `begin` logs it, and
 STATE.json "models" says which model does each tier in each AI tool (see tools/step.md).
+STATE.json "workflow_architect" must be this script's version (else an upgrade is unfinished).
 Only the Python standard library is used.
 """
 import hashlib
@@ -45,7 +46,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "0.5"
+VERSION = "0.6"
 CORE_FILES = ["BRIEF.md", "NEXT.md", "STATE.json", "LOG.md", "DECISIONS.md", "QUESTIONS.md",
               "RULES.md", "WORKFLOW-FIXES.md", "tools/step.md", "tools/fixes.md",
               "tools/progress-review.md", "tools/addons.md"]
@@ -460,6 +461,15 @@ def models_problems(state):
                 out.append("STATE.json models: '{}' {} effort must be a word like low".format(
                     tool, tier))
     return out
+
+
+def version_problems(state):
+    """The version in STATE.json is this script's: a mismatch means an unfinished upgrade."""
+    have = state.get("workflow_architect")
+    if not isinstance(have, str) or have == VERSION:
+        return []                                  # a missing or bad value: the schema check says so
+    return ["STATE.json says workflow-architect {} but tools/wf.py is {}: an upgrade is unfinished "
+            "(run the workflow-architect skill in this folder to finish it)".format(have, VERSION)]
 
 
 # ---------- workflow fixes ----------
@@ -914,6 +924,7 @@ def check(root):
     problems += evo_problems + fix_problems(evo, state)
     problems += addon_problems(root, state)
     problems += models_problems(state)
+    problems += version_problems(state)
     problems += stop_problems(root, state)
     problems += guard_problems(root, state, entries)
     return problems

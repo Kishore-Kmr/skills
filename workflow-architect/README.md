@@ -22,7 +22,7 @@ what](#which-model-does-what)).
 **See it:** [an example project after 12 steps](examples/volunteer-guide/), with the checker's
 real output at the moment it catches a repeated correction.
 
-Status: version 0.5, tested in Claude Code. Used by the author on one real project so far.
+Status: version 0.6, tested in Claude Code. Used by the author on one real project so far.
 
 ## When to use it, and when not
 
@@ -105,9 +105,19 @@ Or inside Claude Code:
 To update: `claude plugin update workflow-architect@kishore-kmr`. To remove:
 `claude plugin uninstall workflow-architect@kishore-kmr`.
 
+### Codex
+
+Codex reads the same plugin list:
+
+```
+codex plugin marketplace add Kishore-Kmr/skills
+```
+
+Then install workflow-architect from the plugins Codex lists.
+
 ### Other AI tools
 
-Codex, Gemini CLI, Cursor and GitHub Copilot read the same skill format (a folder with a
+Gemini CLI, Cursor, GitHub Copilot and others read the same skill format (a folder with a
 `SKILL.md`). Copy `skills/workflow-architect` into your tool's skills folder, for example:
 
 ```
@@ -181,8 +191,17 @@ Two progress reviews ran. If you try it, please say what happened (see
 
 ## Updating
 
-Each project keeps the version of the workflow files it was set up with. Updating the skill
-changes new setups, not existing projects; upgrading an existing project is not supported yet.
+Each project keeps copies of the workflow files from its setup, so updating the skill changes
+new setups, not your existing projects. To bring a project up to date, update the skill (see
+[Install](#install)), then run it again in the project's folder
+(`/workflow-architect:workflow-architect` in Claude Code, or say "upgrade the workflow").
+
+It compares the project's workflow files with the new version and shows you a plan before it
+changes anything: what you gain, which files it rewrites, the fixes your workflow made to itself
+that it carries over, and any new settings for your OK. Your own files are left as they are:
+the brief, your decisions, the log, the questions, the rules and the work itself. A practice
+round tests the result. With git, the upgrade is a single commit, so `git revert` undoes it.
+Projects set up with version 0.3 or later can be upgraded.
 
 ## Requirements and privacy
 
@@ -199,8 +218,8 @@ changes new setups, not existing projects; upgrading an existing project is not 
 
 ## Status
 
-Version 0.5, tested in Claude Code (automatic tests of the scripts, simulated sessions, and
-measured costs).
+Version 0.6, tested in Claude Code (automatic tests of the scripts, simulated sessions,
+measured costs, and an upgrade of a copy of a real project).
 See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing

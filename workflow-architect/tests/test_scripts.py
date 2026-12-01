@@ -584,6 +584,27 @@ class TierTest(HistoryCase):
         self.assertIn("give this kind of task the standard tier", w["fix"])
 
 
+class UpgradeTest(ProjectCase):
+    """v0.6: upgrading a project set up with an older version."""
+
+    def test_unfinished_upgrade_is_caught(self):
+        st = self.root / "STATE.json"
+        original = st.read_text(encoding="utf-8")
+        state = json.loads(original)
+        state["workflow_architect"] = "0.5"            # wf.py copied, STATE.json not yet updated
+        st.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        self.wf_fails("check", expect="an upgrade is unfinished")
+        st.write_text(original, encoding="utf-8")
+        self.assertIn("check: OK", self.wf_ok("check"))
+
+    def test_skill_files_point_to_real_files(self):
+        for doc in ("SKILL.md", "upgrade.md"):
+            text = (SKILL / doc).read_text(encoding="utf-8")
+            for name in re.findall(r"<skill>/([\w./-]+)", text):
+                with self.subTest(doc=doc, path=name):
+                    self.assertTrue((SKILL / name.rstrip("/.")).exists())
+
+
 class ExampleTest(unittest.TestCase):
     """The sample project in examples/ stays valid as the skill changes."""
 

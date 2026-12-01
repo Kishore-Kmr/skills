@@ -15,8 +15,11 @@ Skills for AI coding tools, one folder each.
 /plugin install workflow-architect@kishore-kmr
 ```
 
-**Other AI tools** that read `SKILL.md` folders (Codex, Gemini CLI, Cursor, GitHub Copilot):
-clone this repo and copy or link a skill's `skills/<name>` folder into your tool's skills
-folder. Each skill's README has the details.
+**Codex:** `codex plugin marketplace add Kishore-Kmr/skills`, then install a skill from the
+plugins Codex lists.
+
+**Other AI tools** that read `SKILL.md` folders (Gemini CLI, Cursor, GitHub Copilot): clone
+this repo and copy or link a skill's `skills/<name>` folder into your tool's skills folder.
+Each skill's README has the details.
 
 Each skill has its own licence; see its folder.

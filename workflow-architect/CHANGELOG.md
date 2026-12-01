@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 (2026-12-01)
+
+- Upgrade a project set up with an older version (0.3 or later): run the skill again in its
+  folder. It compares the project's workflow files with the new version and shows a plan
+  before it changes anything: what you gain, the files it rewrites, the fixes the workflow made
+  to itself that it carries over, and new settings for your OK. Your own files are left as
+  they are. A practice round tests the result; with git, the upgrade is one commit you can
+  revert.
+- The checker flags an unfinished upgrade: a project whose recorded version differs from its
+  `tools/wf.py`.
+
 ## 0.5.0 (2026-12-01)
 
 First public release.
