@@ -1,0 +1,14 @@
+{
+  "name": "kishore-kmr",
+  "owner": {
+    "name": "Kishore-Kmr"
+  },
+  "description": "Kishore-Kmr's skills for AI coding tools, one plugin per skill.",
+  "plugins": [
+    {
+      "name": "workflow-architect",
+      "source": "./workflow-architect",
+      "description": "For Claude Code: sets up a small, self-checking workflow for a project (research, writing or code): an interview, a one-page brief, short steps with a log, and a workflow that checks and fixes itself."
+    }
+  ]
+}

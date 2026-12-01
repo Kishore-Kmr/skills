@@ -1,0 +1,53 @@
+{
+  "workflow_architect": "0.5",
+  "project": "Volunteer guide",
+  "phase": "draft",
+  "step": 12,
+  "practice": false,
+  "brief_version": 1,
+  "structure_version": 1,
+  "autonomy": "one-step",
+  "fix_level": 2,
+  "review_every": 10,
+  "review_phase": "draft",
+  "recheck_after": 5,
+  "tools": [
+    "claude-code"
+  ],
+  "instruction_files": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "python": "python",
+  "git": "none",
+  "parts": {
+    "notes": "notes/facts.md",
+    "glossary": "notes/glossary.md",
+    "outline": "guide/outline.md",
+    "draft": "guide/draft.md"
+  },
+  "addons": {},
+  "addons_later": [
+    "budget"
+  ],
+  "limits": {
+    "deadline": "end of December",
+    "your_time": "about 2 hours a week; one task at most 1 hour"
+  },
+  "models": {
+    "claude-code": {
+      "light": {
+        "model": "haiku",
+        "effort": "low"
+      },
+      "standard": {
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "heavy": {
+        "model": "opus",
+        "effort": "high"
+      }
+    }
+  }
+}

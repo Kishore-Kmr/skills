@@ -1,0 +1,29 @@
+{
+  "workflow_architect": "0.5",
+  "project": "{{short project name}}",
+  "phase": "{{first phase name from the brief}}",
+  "step": 0,
+  "practice": false,
+  "brief_version": 1,
+  "structure_version": 1,
+  "autonomy": "{{one-step or until-you}}",
+  "fix_level": 2,
+  "review_every": 10,
+  "review_phase": "{{first phase name from the brief, same as phase}}",
+  "recheck_after": 5,
+  "tools": ["{{tool ids, e.g. claude-code}}"],
+  "instruction_files": ["AGENTS.md"],
+  "python": "{{python command, or null without Python}}",
+  "git": "{{each-step, manual or none}}",
+  "parts": {"{{part-name}}": "{{path to the part}}"},
+  "addons": {},
+  "addons_later": [],
+  "limits": {},
+  "models": {
+    "{{tool id, e.g. claude-code}}": {
+      "light": {"model": "{{the cheapest capable model the tool can start}}", "effort": "low"},
+      "standard": {"model": "{{a mid model}}", "effort": "medium"},
+      "heavy": {"model": "{{the most capable model}}", "effort": "high"}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Local Claude Code settings: machine-specific, may hold secrets
+.claude/settings.local.json
+# Python
+__pycache__/
+*.pyc
+# Operating system files
+desktop.ini
+Thumbs.db
+.DS_Store
