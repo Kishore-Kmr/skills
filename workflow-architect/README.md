@@ -22,7 +22,7 @@ what](#which-model-does-what)).
 **See it:** [an example project after 12 steps](examples/volunteer-guide/), with the checker's
 real output at the moment it catches a repeated correction.
 
-Status: version 0.6, tested in Claude Code. Used by the author on one real project so far.
+Status: version 0.6.1, tested in Claude Code. Used by the author on one real project so far.
 
 ## When to use it, and when not
 
@@ -51,12 +51,13 @@ Every action for the AI gets a tier when it is planned:
 
 | Tier | For | Default in Claude Code |
 |---|---|---|
-| light | routine: the result is fully set by the instructions (record an answer, update a list) | Haiku |
-| standard | ordinary work where the way is clear (write a section, ordinary code) | Sonnet |
-| heavy | judgement: choose an approach, plan a phase, an unclear problem | Opus |
+| light | routine: the result is fully set by the instructions (record an answer, update a list) | Haiku, low effort |
+| standard | ordinary work where the way is clear (write a section, ordinary code) | Sonnet, medium effort |
+| heavy | judgement: choose an approach, plan a phase, an unclear problem | Opus, high effort |
 
-At setup the skill looks at the models your AI tool can use, picks one per tier and shows you
-the choice in the brief; you can change it. The session you talk to runs on the standard
+At setup the skill looks at the models your AI tool can use, picks one per tier, with an
+effort (how hard the model thinks) where your tool has that setting, and shows you the choice
+in the brief; you can change it. The session you talk to runs on the standard
 model and hands each step to a fresh helper on that step's model. When the helper needs an
 answer, it asks at once: the session answers from the project's files, or asks you, and the
 helper goes on with the same step. If your tool can't start helpers, the session does each
@@ -218,7 +219,7 @@ Projects set up with version 0.3 or later can be upgraded.
 
 ## Status
 
-Version 0.6, tested in Claude Code (automatic tests of the scripts, simulated sessions,
+Version 0.6.1, tested in Claude Code (automatic tests of the scripts, simulated sessions,
 measured costs, and an upgrade of a copy of a real project).
 See [CHANGELOG.md](CHANGELOG.md).
 

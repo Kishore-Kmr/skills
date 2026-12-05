@@ -46,7 +46,8 @@ and their templates in `<skill>/templates/`. Then find:
    command, the git line, the autonomy line, the project name and summary, the "how strict"
    line, the tool shortcuts, the end-product location.
 3. **New settings**, chosen as at setup (SKILL.md phase 1 step 4, phase 5 step 4): the models
-   for the tiers, and the step sessions' model.
+   for the tiers, each with its effort if your tool has that setting, and the step sessions'
+   model.
 
 Show the plan, short and concrete:
 
@@ -54,7 +55,7 @@ Show the plan, short and concrete:
 - The files to be rewritten, and any new file.
 - A table of the project's own changes: the fix, what it does, where it goes, and carried over,
   now built in, or a question.
-- The new settings as defaults, each marked **OK?**
+- The new settings as defaults, each marked **OK?**; for each tier, its model and its effort.
 - Untouched: the project's own files, named briefly.
 - The undo: with git, the upgrade is one commit, undone with `git revert`; without git, the
   files it rewrites are first copied to `.workflow-architect/upgrade-<old>/`.
@@ -84,7 +85,8 @@ offer options; don't work around it.
 6. **Adapters** as at setup (SKILL.md phase 5 step 4), with the approved settings.
 7. **STATE.json:** set "workflow_architect" to this version (from
    `<skill>/templates/core/STATE.json`); add the keys the template has and the project lacks
-   ("models": the approved models under your tool's id); keep every other value. **NEXT.md:**
+   ("models": the approved models and efforts under your tool's id); keep every other value.
+   **NEXT.md:**
    if the actor is AI and there is no `Tier:` line, add one (tools/step.md "Tiers").
 8. Log `wf log AI "workflow upgraded from <old> to <new>" --tags workflow`. Run `wf check`
    and fix every problem.
@@ -106,7 +108,7 @@ work is never committed.
    - Gains: <what the user gets, one line>
    - Rewritten: <files>; new: <files>
    - Carried over: <F-n: where it is now>; now built in: <F-n: how>
-   - New settings: <the models for the tiers; the step sessions' model>
+   - New settings: <the models and efforts for the tiers; the step sessions' model>
    - Undo: git revert the commit "Upgrade the workflow to workflow-architect <new>" (without
      git: copy the files back from .workflow-architect/upgrade-<old>/ and delete the new files)
    ```

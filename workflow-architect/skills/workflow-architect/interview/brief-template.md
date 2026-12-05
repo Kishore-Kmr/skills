@@ -36,11 +36,12 @@ yet)". Yours to add to at any time; the workflow reads it before each step.>
   ask first. **OK?**
 - Progress review: every 10 steps and at the end of each phase, a fresh AI checks whether the
   work is moving and what slows it down; at each phase end you decide whether to go on. **OK?**
-- Models: each step goes to a helper on the model for its tier: light (routine) on <model>,
-  standard on <model>, heavy (judgement) on <model>, chosen from the models <tool> offers.
-  Step sessions run on <the standard model>: they only hand out the work (<where it is set,
-  e.g. ".claude/settings.json">). **OK?** (Or, if the tool cannot start helpers: "every step
-  runs on this session's model".)
+- Models: each step goes to a helper on the model and effort (how hard it thinks) for its
+  tier: light (routine) on <model> at <low> effort, standard on <model> at <medium>, heavy
+  (judgement) on <model> at <high>, chosen from what <tool> offers. Step sessions run on
+  <the standard model>: they only hand out the work (<where it is set, e.g.
+  ".claude/settings.json">). **OK?** (If the tool has no effort setting, leave the efforts
+  out; if it cannot start helpers: "every step runs on this session's model".)
 
 ## What we know
 - <topic>: <fact> (<you said | checked | inferred: right?>)

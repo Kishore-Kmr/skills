@@ -30,8 +30,9 @@ have never worked in a kitchen."
   ask first.
 - Progress review: every 10 steps and at the end of each phase, a fresh AI checks whether the
   work is moving and what slows it down; at each phase end you decide whether to go on.
-- Models: each step goes to a helper on the model for its tier: light (routine) on Haiku,
-  standard on Sonnet, heavy (judgement) on Opus, chosen from the models Claude Code offers.
+- Models: each step goes to a helper on the model and effort (how hard it thinks) for its
+  tier: light (routine) on Haiku at low effort, standard on Sonnet at medium, heavy
+  (judgement) on Opus at high, chosen from what Claude Code offers.
 
 ## What we know
 - Facts: only what the coordinator confirms goes into the guide (you said)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 (2026-12-05)
+
+- The brief and the upgrade plan show each tier's effort (how hard the model thinks, where
+  your AI tool has that setting) next to its model, so you approve both together. Before, the
+  effort was set without being shown.
+- Projects set up with 0.6 need no upgrade: their files are unchanged, and they still record
+  version 0.6.
+
 ## 0.6.0 (2026-12-01)
 
 - Upgrade a project set up with an older version (0.3 or later): run the skill again in its

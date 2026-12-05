@@ -86,12 +86,14 @@ What needs the user goes to the interview, asked after the seed questions.
    can hand work to: look at your own tools for a way to start a helper agent with a chosen
    model, and at the values it accepts; or at your tool's settings or documentation. Pick
    three: light, the cheapest model that can follow instructions reliably; standard, a mid
-   model; heavy, the most capable model at a normal price. The sessions that do the steps
-   only hand out the work, so they run on the standard model. Ask nothing: all this goes
-   into the brief as a default. If your tool cannot start helpers with a chosen model, every
-   step runs on the session's model; the brief says so.
+   model; heavy, the most capable model at a normal price. If a helper's effort (how hard the
+   model thinks) can be set too, give each tier one: low, medium and high, or the nearest
+   values your tool accepts. The sessions that do the steps only hand out the work, so they
+   run on the standard model. Ask nothing: all this goes into the brief as a default, each
+   effort next to its model, so that no setting is left unseen. If your tool cannot start
+   helpers with a chosen model, every step runs on the session's model; the brief says so.
 5. Create `.workflow-architect/interview.json` (format in `<skill>/interview/planner.md`) with
-   the machine summary (including the models), and the answers.
+   the machine summary (including the models and efforts), and the answers.
 
 ## Phase 2: interview
 
@@ -128,8 +130,9 @@ refused, stop and offer options; don't work around it.
    replace every `{{...}}` with content from the brief, or delete it where the placeholder says
    so. `step.md`, `fixes.md`, `progress-review.md` and `addons.md` go to `tools/`. In STATE.json,
    "review_every" is the progress review interval from the brief (default 10), "review_phase"
-   is the first phase, and "models" holds the approved models under your tool's id (e.g.
-   `claude-code`); without helpers, `"models": {}`.
+   is the first phase, and "models" holds the approved models and efforts under your tool's
+   id (e.g. `claude-code`; without an effort setting, leave out "effort"); without helpers,
+   `"models": {}`.
    Copy `<skill>/scripts/wf.py` to `tools/wf.py` with a file-copy command; don't retype it.
 2. **Python or not.** With Python: delete the `<!-- no-python -->` block (and its markers) from
    tools/step.md. Without: keep the block, don't copy wf.py, set STATE.json "python" to null,
