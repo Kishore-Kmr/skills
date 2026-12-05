@@ -8,7 +8,7 @@
     {
       "name": "workflow-architect",
       "source": "./workflow-architect",
-      "description": "For Claude Code: sets up a small, self-checking workflow for a project (research, writing or code): an interview, a one-page brief, short steps with a log, and a workflow that checks and fixes itself."
+      "description": "Sets up a small, self-checking workflow for a project (research, writing or code): an interview, a one-page brief, short steps with a log, and a workflow that checks and fixes itself."
     }
   ]
 }

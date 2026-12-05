@@ -141,7 +141,7 @@ the exact folder.
 
 ## What a project gets
 
-17 short text files (about 720 lines in all in the 12-step example), plus the checker script
+18 short text files (about 750 lines in all in the 12-step example), plus the checker script
 `tools/wf.py` (about 1,700 lines of Python that you don't need to read).
 
 | File | What it holds |
@@ -171,23 +171,30 @@ That is 63% less for these three steps; how much you save depends on how many of
 are routine. With the session left on Opus, the saving was 28%. The work was checked in every
 run: the routine steps done on the cheap models came out as asked.
 
-In the author's own project, run before tiers and in long sessions, the setup cost about $2
-and a step about $1.30 (median; from $0.30 to $6.50), estimated from Claude Code's token
-counts. Long sessions cost more because every reply re-reads the conversation; with tiers,
-each step's helper starts fresh.
+In the author's own project, run in long sessions, the setup cost about $2 and the 25 steps
+before tiers a median of $1.30 each (from $0.30 to $9.80), estimated at API list prices from
+Claude Code's token counts. Since the upgrade to tiers, 10 steps cost a median of $0.76,
+against about $1.20 for the 6 steps just before them, in the same build stage and the same
+session. The steps themselves differ, so this is an observation, not a controlled test. The
+session stayed on Opus, the author's choice, and took over 80% of the cost; in the measurement
+above, moving the session to Sonnet raised the saving from 28% to 63%. Long sessions cost
+more because every reply re-reads the conversation; with tiers, each step's helper starts
+fresh.
 
 ## Evidence so far
 
 Early. The script tests show that the checker works, not that the approach helps. In the
-author's own app project (25 steps over 5 days so far), the workflow made six fixes to itself,
-and all six were kept after their re-check:
+author's own app project (35 steps so far), the workflow made six fixes to itself, and all six
+were kept after their re-check:
 
 - four small ones it made by itself, for example: an approval became its own next action
-  instead of being tucked into another question, and a service key was kept out of git;
+  instead of being tucked into another question (such approvals were then answered the first
+  time 4 times out of 4, against 0 of 2 before), and a service key was kept out of git;
 - two that were the author's decisions: updating the goal, and letting it keep going until
   the author is needed.
 
-Two progress reviews ran. If you try it, please say what happened (see
+Three progress reviews ran; the third found nothing to fix. For what the steps cost before
+and after tiers, see [Cost](#cost). If you try it, please say what happened (see
 [Contributing](#contributing)).
 
 ## Updating

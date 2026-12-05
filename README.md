@@ -22,4 +22,6 @@ plugins Codex lists.
 this repo and copy or link a skill's `skills/<name>` folder into your tool's skills folder.
 Each skill's README has the details.
 
-Each skill has its own licence; see its folder.
+## Licence
+
+Apache License 2.0; see [LICENSE](LICENSE). Each skill's folder carries the same licence.
