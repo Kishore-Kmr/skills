@@ -181,48 +181,27 @@ above, moving the session to Sonnet raised the saving from 28% to 63%. Long sess
 more because every reply re-reads the conversation; with tiers, each step's helper starts
 fresh.
 
-## Evidence so far
+## Results in a real project
 
-Early. The script tests show that the checker works, not that the approach helps. In the
-author's own app project (35 steps so far), the workflow made six fixes to itself, and all six
-were kept after their re-check:
+The author is building an app with it: 52 steps over three weeks, from the first plan to two
+finished build stages, with the third under way. After every step the workflow checked its
+own process and fixed what got in the way, each change recorded in `WORKFLOW-FIXES.md` with an
+exact undo:
 
-- four small ones it made by itself, for example: an approval became its own next action
-  instead of being tucked into another question (such approvals were then answered the first
-  time 4 times out of 4, against 0 of 2 before), and a service key was kept out of git;
-- two that were the author's decisions: updating the goal, and letting it keep going until
-  the author is needed.
-
-Three progress reviews ran; the third found nothing to fix. For what the steps cost before
-and after tiers, see [Cost](#cost). If you try it, please say what happened (see
-[Contributing](#contributing)).
-
-## Updating
-
-Each project keeps copies of the workflow files from its setup, so updating the skill changes
-new setups, not your existing projects. To bring a project up to date, update the skill (see
-[Install](#install)), then run it again in the project's folder
-(`/workflow-architect:workflow-architect` in Claude Code, or say "upgrade the workflow").
-
-It compares the project's workflow files with the new version and shows you a plan before it
-changes anything: what you gain, which files it rewrites, the fixes your workflow made to itself
-that it carries over, and any new settings for your OK. Your own files are left as they are:
-the brief, your decisions, the log, the questions, the rules and the work itself. A practice
-round tests the result. With git, the upgrade is a single commit, so `git revert` undoes it.
-Projects set up with version 0.3 or later can be upgraded.
-
-## Requirements and privacy
-
-- An AI coding tool that can run commands and edit files.
-- Python 3 (optional). It runs the checker `tools/wf.py`; without Python, the AI does the same
-  checks by reading the files.
-- The skill's scripts run on your machine and send nothing anywhere. Your AI tool reads the
-  skill's instructions and your project files and sends them to its model provider, as it does
-  for any work; that is governed by your tool's terms.
-- The machine check only reads file names in the folder (not their contents), which tools are
-  installed, and git settings (such as whether a name and email are set). Nothing is written
-  before you approve the plan. Your tool will ask permission for some commands and file
-  writes; approving them is expected.
+- **Eight fixes to itself; every one re-checked so far was kept.** Six it made on its own; two
+  were the author's decisions (updating the goal, and keeping going until the author is
+  needed). For example:
+  - Approvals tucked into other questions were being missed, so it made every approval its
+    own next action. From then on they were answered the first time, 4 times out of 4,
+    against 0 of 2 before.
+  - A numbering mistake slipped through one step. The next step's health check flagged it,
+    the workflow wrote itself a rule, and the re-check five steps later found no repeat.
+  - Two steps took three times their usual time. The health check found why (each helper
+    rebuilt the same browser tool from scratch), and the fix, one shared tool, is being tested.
+  - A service key was kept out of git, by a rule set before the key existed.
+- **Five progress reviews** by a fresh AI; the last three found nothing to fix.
+- **One correction** from the author in 52 steps, by the log.
+- **Cheaper steps** after the upgrade to tiers (see [Cost](#cost)).
 
 ## Status
 
