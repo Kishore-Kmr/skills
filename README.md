@@ -1,6 +1,6 @@
 # Skills
 
-Skills for AI coding tools, one folder each.
+My skills for AI coding tools, one folder each.
 
 | Skill | What it does |
 |---|---|

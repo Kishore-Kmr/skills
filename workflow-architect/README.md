@@ -1,9 +1,9 @@
 # workflow-architect
 
-For projects of days to weeks that you run with an AI coding agent: a study, a report, a
-guide, an app. It interviews you, writes a small set of plain files into your project folder,
-and then keeps the work on track: each session does one step, and after every step it checks
-its own log for signs that the work is going wrong.
+I built this for projects of days to weeks that you run with an AI coding agent: a study, a
+report, a guide, an app. It interviews you, writes a small set of plain files into your project
+folder, and then keeps the work on track: each session does one step, and after every step it
+checks its own log for signs that the work is going wrong.
 
 ```
 claude plugin install workflow-architect --marketplace Kishore-Kmr/skills
@@ -22,14 +22,15 @@ what](#which-model-does-what)).
 **See it:** [an example project after 12 steps](examples/volunteer-guide/), with the checker's
 real output at the moment it catches a repeated correction.
 
-Status: version 0.6.1, tested in Claude Code. Used by the author on one real project so far.
+Status: version 0.6.1, tested in Claude Code. I use it on my own app project
+([results](#results-in-a-real-project)).
 
 ## When to use it, and when not
 
 - **Use it** when the work runs over many sessions and you want short sessions, a clear
   record, and the final say: research, writing, planning, or a small app.
-- **Not** for a single feature in an existing codebase: a spec-driven tool such as GitHub's
-  Spec Kit, or a method such as Superpowers, fits that better.
+- **Not** for a single feature in an existing codebase: there I'd use a spec-driven tool such
+  as GitHub's Spec Kit, or a method such as Superpowers.
 - **Not** for a one-off task: just ask your AI tool. **Not** a task tracker for a team.
 
 ## What it does
@@ -157,7 +158,7 @@ the exact folder.
 
 ## Cost
 
-The skill runs inside your AI tool, so it uses that tool's plan or API usage. Measured in
+The skill runs inside your AI tool, so it uses that tool's plan or API usage. I measured it in
 Claude Code, on three steps of the example project, each in a fresh session, at API list
 prices (Claude Code's own cost report):
 
@@ -168,29 +169,26 @@ prices (Claude Code's own cost report):
 | heavy: plan the test phase | $0.78 | $0.41 |
 
 That is 63% less for these three steps; how much you save depends on how many of your steps
-are routine. With the session left on Opus, the saving was 28%. The work was checked in every
+are routine. With the session left on Opus, the saving was 28%. I checked the work in every
 run: the routine steps done on the cheap models came out as asked.
 
-In the author's own project, run in long sessions, the setup cost about $2 and the 25 steps
+In my own project, which I run in long sessions, the setup cost about $2 and the 25 steps
 before tiers a median of $1.30 each (from $0.30 to $9.80), estimated at API list prices from
 Claude Code's token counts. Since the upgrade to tiers, 10 steps cost a median of $0.76,
 against about $1.20 for the 6 steps just before them, in the same build stage and the same
-session. The steps themselves differ, so this is an observation, not a controlled test. The
-session stayed on Opus, the author's choice, and took over 80% of the cost; in the measurement
-above, moving the session to Sonnet raised the saving from 28% to 63%. Long sessions cost
-more because every reply re-reads the conversation; with tiers, each step's helper starts
-fresh.
+session. The steps themselves differ, so this is an observation, not a controlled test. I kept
+the session on Opus, and it took over 80% of the cost; in the measurement above, moving the
+session to Sonnet raised the saving from 28% to 63%. Long sessions cost more because every
+reply re-reads the conversation; with tiers, each step's helper starts fresh.
 
 ## Results in a real project
 
-The author is building an app with it: 52 steps over three weeks, from the first plan to two
-finished build stages, with the third under way. After every step the workflow checked its
-own process and fixed what got in the way, each change recorded in `WORKFLOW-FIXES.md` with an
-exact undo:
+I'm building an app with it: 52 steps over three weeks, from the first plan to two finished
+build stages, with the third under way. After every step the workflow checked its own process
+and fixed what got in the way, each change recorded in `WORKFLOW-FIXES.md` with an exact undo:
 
 - **Eight fixes to itself; every one re-checked so far was kept.** Six it made on its own; two
-  were the author's decisions (updating the goal, and keeping going until the author is
-  needed). For example:
+  were my decisions (updating the goal, and keeping going until I'm needed). For example:
   - Approvals tucked into other questions were being missed, so it made every approval its
     own next action. From then on they were answered the first time, 4 times out of 4,
     against 0 of 2 before.
@@ -200,20 +198,20 @@ exact undo:
     rebuilt the same browser tool from scratch), and the fix, one shared tool, is being tested.
   - A service key was kept out of git, by a rule set before the key existed.
 - **Five progress reviews** by a fresh AI; the last three found nothing to fix.
-- **One correction** from the author in 52 steps, by the log.
+- **One correction** from me in 52 steps, by the log.
 - **Cheaper steps** after the upgrade to tiers (see [Cost](#cost)).
 
 ## Status
 
-Version 0.6.1, tested in Claude Code (automatic tests of the scripts, simulated sessions,
-measured costs, and an upgrade of a copy of a real project).
-See [CHANGELOG.md](CHANGELOG.md).
+Version 0.6.1. I've tested it in Claude Code: automatic tests of the scripts, simulated
+sessions, measured costs, and an upgrade of a copy of a real project. See
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 
-Tried it? Please open an issue and say what kind of project it was, which tool you used, where
-you stopped, and whether you came back for a second step. Issues and pull requests are
-welcome. Run `python tests/test_scripts.py` before sending a change.
+Tried it? Please open an issue and tell me what kind of project it was, which tool you used,
+where you stopped, and whether you came back for a second step. I welcome issues and pull
+requests; please run `python tests/test_scripts.py` before sending a change.
 
 | Path | What it is |
 |---|---|
